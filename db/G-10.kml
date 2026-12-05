@@ -1,0 +1,345 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>Untitled layer</name>
+    <Style id="icon-1899-0288D1-nodesc-normal">
+      <IconStyle>
+        <color>ffd18802</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+        <hotSpot x="32" xunits="pixels" y="64" yunits="insetPixels"/>
+      </IconStyle>
+      <LabelStyle>
+        <scale>0</scale>
+      </LabelStyle>
+      <BalloonStyle>
+        <text><![CDATA[<h3>$[name]</h3>]]></text>
+      </BalloonStyle>
+    </Style>
+    <Style id="icon-1899-0288D1-nodesc-highlight">
+      <IconStyle>
+        <color>ffd18802</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+        <hotSpot x="32" xunits="pixels" y="64" yunits="insetPixels"/>
+      </IconStyle>
+      <LabelStyle>
+        <scale>1</scale>
+      </LabelStyle>
+      <BalloonStyle>
+        <text><![CDATA[<h3>$[name]</h3>]]></text>
+      </BalloonStyle>
+    </Style>
+    <StyleMap id="icon-1899-0288D1-nodesc">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#icon-1899-0288D1-nodesc-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#icon-1899-0288D1-nodesc-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Placemark>
+      <name>Fit Zone Gym</name>
+      <styleUrl>#icon-1899-0288D1-nodesc</styleUrl>
+      <Point>
+        <coordinates>
+          73.0134562,33.6691185,0
+        </coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Muscle Mania Gym Islamabad</name>
+      <styleUrl>#icon-1899-0288D1-nodesc</styleUrl>
+      <Point>
+        <coordinates>
+          73.0155944,33.6751403,0
+        </coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Muscle UP Fitness Club</name>
+      <styleUrl>#icon-1899-0288D1-nodesc</styleUrl>
+      <Point>
+        <coordinates>
+          73.0125259,33.6686255,0
+        </coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Power Pumpers Gym</name>
+      <styleUrl>#icon-1899-0288D1-nodesc</styleUrl>
+      <Point>
+        <coordinates>
+          73.0198852,33.6736298,0
+        </coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Warriors fitness club</name>
+      <styleUrl>#icon-1899-0288D1-nodesc</styleUrl>
+      <Point>
+        <coordinates>
+          73.0161326,33.6763288,0
+        </coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Red Iron Gym</name>
+      <styleUrl>#icon-1899-0288D1-nodesc</styleUrl>
+      <Point>
+        <coordinates>
+          73.0250534,33.6754077,0
+        </coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Fitnessbreak studio</name>
+      <styleUrl>#icon-1899-0288D1-nodesc</styleUrl>
+      <Point>
+        <coordinates>
+          73.0193377,33.6765262,0
+        </coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>G-10 Cricket Ground</name>
+      <styleUrl>#icon-1899-0288D1-nodesc</styleUrl>
+      <Point>
+        <coordinates>
+          73.018574,33.672797,0
+        </coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Bhatti Market Ground G-10/3</name>
+      <styleUrl>#icon-1899-0288D1-nodesc</styleUrl>
+      <Point>
+        <coordinates>
+          73.0164145,33.6817072,0
+        </coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Cricket Ground</name>
+      <styleUrl>#icon-1899-0288D1-nodesc</styleUrl>
+      <Point>
+        <coordinates>
+          73.01393,33.68668,0
+        </coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Milad Ground</name>
+      <styleUrl>#icon-1899-0288D1-nodesc</styleUrl>
+      <Point>
+        <coordinates>
+          73.0104304,33.6848572,0
+        </coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Bajri Ground</name>
+      <styleUrl>#icon-1899-0288D1-nodesc</styleUrl>
+      <Point>
+        <coordinates>
+          73.0152993,33.6831618,0
+        </coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Hawks Cricket Ground</name>
+      <styleUrl>#icon-1899-0288D1-nodesc</styleUrl>
+      <Point>
+        <coordinates>
+          73.0105743,33.6849769,0
+        </coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>G -10 Markaz Park</name>
+      <styleUrl>#icon-1899-0288D1-nodesc</styleUrl>
+      <Point>
+        <coordinates>
+          73.0154867,33.6759,0
+        </coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>IMCB G-10/4 College Cricket Ground</name>
+      <styleUrl>#icon-1899-0288D1-nodesc</styleUrl>
+      <Point>
+        <coordinates>
+          73.0216153,33.675366,0
+        </coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>IMCB G-10/4 Football Ground</name>
+      <styleUrl>#icon-1899-0288D1-nodesc</styleUrl>
+      <Point>
+        <coordinates>
+          73.0211117,33.6759413,0
+        </coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>CFC</name>
+      <styleUrl>#icon-1899-0288D1-nodesc</styleUrl>
+      <Point>
+        <coordinates>
+          73.0148916,33.6834366,0
+        </coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Family Court | Guardian Court Islamabad (West/East)</name>
+      <styleUrl>#icon-1899-0288D1-nodesc</styleUrl>
+      <Point>
+        <coordinates>
+          73.0124738,33.6746399,0
+        </coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>G-10/4 Basketball Court</name>
+      <styleUrl>#icon-1899-0288D1-nodesc</styleUrl>
+      <Point>
+        <coordinates>
+          73.0176054,33.6725333,0
+        </coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Judicial Court G11/4 Islamabad</name>
+      <styleUrl>#icon-1899-0288D1-nodesc</styleUrl>
+      <Point>
+        <coordinates>
+          73.0229095,33.673323,0
+        </coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Family Courts Complex, Islamabad</name>
+      <styleUrl>#icon-1899-0288D1-nodesc</styleUrl>
+      <Point>
+        <coordinates>
+          73.0154343,33.6701291,0
+        </coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>High Court Station - Orange Line Metrobus</name>
+      <styleUrl>#icon-1899-0288D1-nodesc</styleUrl>
+      <Point>
+        <coordinates>
+          73.0153858,33.6671669,0
+        </coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Federal judicial complex</name>
+      <styleUrl>#icon-1899-0288D1-nodesc</styleUrl>
+      <Point>
+        <coordinates>
+          73.0175373,33.6770992,0
+        </coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>G -10 Markaz Park</name>
+      <styleUrl>#icon-1899-0288D1-nodesc</styleUrl>
+      <Point>
+        <coordinates>
+          73.0154867,33.6759,0
+        </coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Dabba Park</name>
+      <styleUrl>#icon-1899-0288D1-nodesc</styleUrl>
+      <Point>
+        <coordinates>
+          73.0235582,33.6791808,0
+        </coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Sukh Chain Park G10/2</name>
+      <styleUrl>#icon-1899-0288D1-nodesc</styleUrl>
+      <Point>
+        <coordinates>
+          73.0129863,33.6819934,0
+        </coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Street 4 Park</name>
+      <styleUrl>#icon-1899-0288D1-nodesc</styleUrl>
+      <Point>
+        <coordinates>
+          73.0172026,33.6825331,0
+        </coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Family Park- Khan Market</name>
+      <styleUrl>#icon-1899-0288D1-nodesc</styleUrl>
+      <Point>
+        <coordinates>
+          73.0195848,33.683296,0
+        </coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Triangle Park</name>
+      <styleUrl>#icon-1899-0288D1-nodesc</styleUrl>
+      <Point>
+        <coordinates>
+          73.0220156,33.6796164,0
+        </coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Hill Park</name>
+      <styleUrl>#icon-1899-0288D1-nodesc</styleUrl>
+      <Point>
+        <coordinates>
+          73.0171447,33.6747705,0
+        </coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Gul Meena Green Park - Islamabad</name>
+      <styleUrl>#icon-1899-0288D1-nodesc</styleUrl>
+      <Point>
+        <coordinates>
+          73.0104669,33.6730671,0
+        </coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Children Park</name>
+      <styleUrl>#icon-1899-0288D1-nodesc</styleUrl>
+      <Point>
+        <coordinates>
+          73.0137771,33.6707638,0
+        </coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>G-11 Greenbelt Park</name>
+      <styleUrl>#icon-1899-0288D1-nodesc</styleUrl>
+      <Point>
+        <coordinates>
+          73.0034064,33.6782992,0
+        </coordinates>
+      </Point>
+    </Placemark>
+  </Document>
+</kml>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sports Grounds and Facilities - G-10, Islamabad</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Intro screen: shown until the data has loaded -->
+<div id="splash">
+  <svg class="pitch-bg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect x="40" y="40" width="720" height="420" rx="10"/>
+    <path d="M400 40v420"/>
+    <circle cx="400" cy="250" r="70"/>
+    <rect x="40" y="150" width="110" height="200"/>
+    <rect x="650" y="150" width="110" height="200"/>
+  </svg>
+  <div class="splash-inner">
+    <h1>Sports Grounds and Facilities</h1>
+    <p>Sector G-10, Islamabad</p>
+    <span class="loadbar"></span>
+  </div>
+</div>
+
+<div id="map" aria-label="Map of sports grounds and facilities in G-10"></div>
+
+<!-- Button that brings the panel back after it was hidden -->
+<button id="openPanel" class="fab" aria-label="Show the list">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+  Show list
+</button>
+
+<aside id="panel">
+  <button id="sheetHandle" class="handle" aria-label="Expand or collapse the list"><span></span></button>
+
+  <header class="hero">
+    <svg class="pitch" viewBox="0 0 380 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <rect x="12" y="12" width="356" height="176" rx="6"/>
+      <path d="M190 12v176"/>
+      <circle cx="190" cy="100" r="34"/>
+      <rect x="12" y="58" width="52" height="84"/>
+      <rect x="316" y="58" width="52" height="84"/>
+    </svg>
+
+    <button id="closePanel" class="icon-btn" aria-label="Hide the panel">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    </button>
+
+    <h1>Sports Grounds and Facilities</h1>
+    <p>Grounds, courts, gyms and parks in Sector G-10, Islamabad</p>
+
+    <div class="stats">
+      <div><b id="statPlaces">0</b><span>places</span></div>
+      <div><b id="statTypes">0</b><span>types</span></div>
+    </div>
+
+    <!-- Bar that shows how many places each type has -->
+    <div id="mix" class="mix" role="group" aria-label="Share of each type"></div>
+  </header>
+
+  <div class="body">
+    <div class="sticky">
+      <div class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input id="search" type="search" placeholder="Search by name" autocomplete="off">
+      </div>
+      <div id="chips" class="chips" role="group" aria-label="Filter by type"></div>
+    </div>
+
+    <details class="near">
+      <summary>Find places near a point</summary>
+      <div class="near-body">
+        <label for="radius">Distance <output id="radiusOut">400 m</output></label>
+        <input id="radius" type="range" min="100" max="1500" step="50" value="400">
+        <div class="row">
+          <button id="pickBtn" class="btn">Pick on map</button>
+          <button id="locate" class="btn light">Use my location</button>
+        </div>
+        <button id="clearNear" class="link" hidden>Clear and show all</button>
+      </div>
+    </details>
+
+    <div class="list-head">
+      <h2 id="count">Loading</h2>
+      <button id="fitAll" class="link">Show all on map</button>
+    </div>
+    <ul id="list" class="list"></ul>
+  </div>
+</aside>
+
+<div id="toast" role="status" hidden></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
