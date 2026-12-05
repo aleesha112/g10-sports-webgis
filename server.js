@@ -28,15 +28,15 @@ function toGeoJSON(rows) {
   };
 }
 
-// TEMPORARY: shows why the database connection fails. Delete after the problem is fixed.
-app.get('/api/health', async (req, res) => {
-  const hasDatabaseUrl = !!process.env.DATABASE_URL;
-  try {
-    const result = await pool.query('SELECT COUNT(*) FROM sports_facilities');
-    res.json({ ok: true, count: result.rows[0].count, hasDatabaseUrl });
-  } catch (e) {
-    res.status(500).json({ ok: false, hasDatabaseUrl, error: e.message });
-  }
+// TEMPORARY: shows which environment variable names Vercel gave to the server.
+// It shows names only, never the values. Delete after the problem is fixed.
+app.get('/api/health', (req, res) => {
+  const names = Object.keys(process.env).filter(n => /DATA|POSTGRES|PG|NEON|URL/i.test(n));
+  res.json({
+    hasDatabaseUrl: !!process.env.DATABASE_URL,
+    vercelEnv: process.env.VERCEL_ENV,
+    envNames: names
+  });
 });
 
 // 1) All facilities
