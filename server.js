@@ -27,6 +27,18 @@ function toGeoJSON(rows) {
   };
 }
 
+// TEMPORARY: check database connectivity; remove after the issue is fixed.
+app.get('/api/health', async (req, res) => {
+  const hasDatabaseUrl = !!process.env.DATABASE_URL;
+  try {
+    const result = await pool.query('SELECT COUNT(*) FROM sports_facilities');
+    res.json({ ok: true, count: result.rows[0].count, hasDatabaseUrl });
+  } catch (e) {
+    console.error('Database health check failed:', e);
+    res.status(500).json({ ok: false, hasDatabaseUrl, error: 'Database query failed' });
+  }
+});
+
 // 1) All facilities (optional filters: ?type=&access=&lighting=true)
 app.get('/api/facilities', async (req, res) => {
   try {
