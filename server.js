@@ -5,6 +5,7 @@ const path = require('path');
 const { Pool } = require('pg');
 
 const app = express();
+
 // Online: use the DATABASE_URL from Vercel. Local: use the PG* values from .env
 const pool = new Pool(
   process.env.DATABASE_URL
@@ -27,34 +28,26 @@ function toGeoJSON(rows) {
   };
 }
 
-// TEMPORARY: check database connectivity; remove after the issue is fixed.
+// TEMPORARY: shows why the database connection fails. Delete after the problem is fixed.
 app.get('/api/health', async (req, res) => {
   const hasDatabaseUrl = !!process.env.DATABASE_URL;
   try {
     const result = await pool.query('SELECT COUNT(*) FROM sports_facilities');
     res.json({ ok: true, count: result.rows[0].count, hasDatabaseUrl });
   } catch (e) {
-    console.error('Database health check failed:', e);
-    res.status(500).json({ ok: false, hasDatabaseUrl, error: 'Database query failed' });
+    res.status(500).json({ ok: false, hasDatabaseUrl, error: e.message });
   }
 });
 
-// 1) All facilities (optional filters: ?type=&access=&lighting=true)
+// 1) All facilities
 app.get('/api/facilities', async (req, res) => {
   try {
-    const { type, access, lighting } = req.query;
-    const where = [];
-    const vals = [];
-    if (type)     { vals.push(type);   where.push(`facility_type = $${vals.length}`); }
-    if (access)   { vals.push(access); where.push(`access = $${vals.length}`); }
-    if (lighting === 'true') where.push('lighting = TRUE');
-    const sql = `SELECT id, name, facility_type, sector, sports, surface, access,
-                        lighting, open_hours, description,
-                        ST_AsGeoJSON(geom) AS geom
-                 FROM sports_facilities
-                 ${where.length ? 'WHERE ' + where.join(' AND ') : ''}
-                 ORDER BY name`;
-    const { rows } = await pool.query(sql, vals);
+    const { rows } = await pool.query(
+      `SELECT id, name, facility_type, sector, sports, surface, access,
+              lighting, open_hours, description,
+              ST_AsGeoJSON(geom) AS geom
+       FROM sports_facilities
+       ORDER BY name`);
     res.json(toGeoJSON(rows));
   } catch (e) { console.error(e); res.status(500).json({ error: 'Database error' }); }
 });
@@ -86,31 +79,6 @@ app.get('/api/nearby', async (req, res) => {
                  ORDER BY distance_m`;
     const { rows } = await pool.query(sql, [lat, lng, radius]);
     res.json(toGeoJSON(rows));
-  } catch (e) { console.error(e); res.status(500).json({ error: 'Database error' }); }
-});
-
-// 4) Add a new facility (dynamic: data goes straight into PostGIS)
-app.post('/api/facilities', async (req, res) => {
-  try {
-    const f = req.body;
-    if (!f.name || f.lat == null || f.lng == null)
-      return res.status(400).json({ error: 'name, lat and lng needed' });
-    const { rows } = await pool.query(
-      `INSERT INTO sports_facilities
-       (name, facility_type, sports, surface, access, lighting, open_hours, description, geom)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8, ST_SetSRID(ST_MakePoint($10,$9),4326))
-       RETURNING id`,
-      [f.name, f.facility_type, f.sports, f.surface, f.access,
-       !!f.lighting, f.open_hours, f.description, f.lat, f.lng]);
-    res.status(201).json({ id: rows[0].id });
-  } catch (e) { console.error(e); res.status(500).json({ error: 'Database error' }); }
-});
-
-// 5) Delete a facility
-app.delete('/api/facilities/:id', async (req, res) => {
-  try {
-    await pool.query('DELETE FROM sports_facilities WHERE id = $1', [req.params.id]);
-    res.json({ ok: true });
   } catch (e) { console.error(e); res.status(500).json({ error: 'Database error' }); }
 });
 
